@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>부서 자료 포털</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">DP</div>
+      <div>
+        <h1>부서 자료 포털</h1>
+        <p>보고서 · 시각자료 · 양식 · 참고 링크를 한 곳에서 관리합니다.</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#dashboard">현황판</a>
+      <a href="#resources">자료실</a>
+      <a href="#guide">이용안내</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="dashboard">
+      <div class="hero-text">
+        <span class="badge">Internal Resource Hub</span>
+        <h2>부서 공용 자료를 빠르게 찾고, 보기 좋게 공유하는 약식 웹사이트</h2>
+        <p>
+          GitHub Pages는 화면만 담당하고, 실제 파일은 회사 승인 저장소
+          예: Google Drive, SharePoint, OneDrive 등에 보관하는 구조입니다.
+        </p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#resources">자료 보러가기</a>
+          <a class="secondary-btn" href="#guide">운영 방식 보기</a>
+        </div>
+      </div>
+
+      <div class="stats-card">
+        <h3>이번 달 자료 현황</h3>
+        <div class="stat-row">
+          <span>보고서</span>
+          <strong id="reportCount">0건</strong>
+        </div>
+        <div class="stat-row">
+          <span>시각자료</span>
+          <strong id="visualCount">0건</strong>
+        </div>
+        <div class="stat-row">
+          <span>양식</span>
+          <strong id="templateCount">0건</strong>
+        </div>
+        <div class="progress-block">
+          <span>자료 정리율</span>
+          <div class="progress">
+            <div class="progress-bar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="notice-grid">
+      <article class="notice-card">
+        <h3>공지사항</h3>
+        <p>자료 등록 시 파일명은 <b>날짜_주제_작성자</b> 형식으로 통일합니다.</p>
+      </article>
+      <article class="notice-card">
+        <h3>보안 원칙</h3>
+        <p>대외비·개인정보·내부 검토 문서는 GitHub에 직접 업로드하지 않습니다.</p>
+      </article>
+      <article class="notice-card">
+        <h3>운영자</h3>
+        <p>자료 링크 수정은 운영 담당자가 GitHub에서 관리합니다.</p>
+      </article>
+    </section>
+
+    <section class="toolbar" id="resources">
+      <div>
+        <h2>자료실</h2>
+        <p>카테고리와 검색어로 필요한 자료를 빠르게 찾을 수 있습니다.</p>
+      </div>
+      <div class="tools">
+        <input type="search" id="searchInput" placeholder="자료명, 키워드, 작성자 검색" />
+        <select id="categoryFilter">
+          <option value="전체">전체</option>
+          <option value="보고서">보고서</option>
+          <option value="언론모니터링">언론모니터링</option>
+          <option value="시각자료">시각자료</option>
+          <option value="양식">양식</option>
+          <option value="참고링크">참고링크</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="category-tabs" aria-label="카테고리 바로가기">
+      <button class="tab active" data-category="전체">전체</button>
+      <button class="tab" data-category="보고서">보고서</button>
+      <button class="tab" data-category="언론모니터링">언론 모니터링</button>
+      <button class="tab" data-category="시각자료">시각자료</button>
+      <button class="tab" data-category="양식">양식</button>
+      <button class="tab" data-category="참고링크">참고링크</button>
+    </section>
+
+    <section class="resource-grid" id="resourceGrid"></section>
+
+    <section class="guide" id="guide">
+      <h2>운영 방식</h2>
+      <div class="guide-grid">
+        <div class="guide-step">
+          <span>1</span>
+          <h3>파일은 회사 저장소에 업로드</h3>
+          <p>Google Drive, SharePoint, OneDrive 등 회사가 승인한 저장소에 원본 파일을 보관합니다.</p>
+        </div>
+        <div class="guide-step">
+          <span>2</span>
+          <h3>공유 링크 복사</h3>
+          <p>다운로드 또는 보기 권한을 부서원에게만 제한한 뒤 링크를 복사합니다.</p>
+        </div>
+        <div class="guide-step">
+          <span>3</span>
+          <h3>data.js에 자료 정보 추가</h3>
+          <p>제목, 카테고리, 날짜, 설명, 링크를 입력하면 웹사이트 카드가 자동 생성됩니다.</p>
+        </div>
+        <div class="guide-step">
+          <span>4</span>
+          <h3>GitHub에 업로드</h3>
+          <p>수정 파일을 GitHub 저장소에 올리면 GitHub Pages가 웹사이트를 다시 배포합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 부서 자료 포털. 내부 공유용 샘플 템플릿입니다.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
